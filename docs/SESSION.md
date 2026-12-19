@@ -7,7 +7,7 @@ Terakhir diperbarui: 20 Desember 2026.
 - **Tahap 1 (Interview): selesai.**
 - **Tahap 2 (Analisis): disetujui pengguna** pada 20 Desember 2026 (P2 profit, saldo kumulatif, semua transaksi, tanpa tanggal masa depan, backup manual, setup akun pertama, kolom CSV, Laravel + Blade + MySQL, Laragon, ringkasan saja).
 - **Tahap 3 (Dokumentasi): selesai** — 11 dokumen ada di folder `docs/`.
-- **Kode aplikasi belum dibuat.**
+- **Kode aplikasi sudah mulai dibuat:** T-01 (scaffold Laravel 13.48.0) selesai di branch `feature/t-01-scaffold` dan menunggu PR di-merge. Fitur BizTrack belum ada (halaman masih default Laravel).
 - Semua file (`.md` dan lain-lain) sudah dikelompokkan; `issue.md` lama sudah dihapus oleh pengguna.
 - Repositori GitHub `nug-io/biztrack` masih **kosong** (belum ada commit, belum ada branch `main` di remote). Lokal di branch `master`, belum ada commit.
 - Repositori lokal sudah terhubung ke `origin` `https://github.com/nug-io/biztrack.git`; `gh` login sebagai `nug-io`.
@@ -55,8 +55,8 @@ Untuk setiap task:
 
 ## Langkah Selanjutnya (Urutan Pasti)
 
-0. **Persiapan repo (sekali saja):** branch lokal saat ini `master` tanpa commit. Buat branch `main`, commit dokumen (dan `.gitignore` Laravel nanti), push `main` ke origin, jadikan `main` default branch. Ini harus dilakukan sebelum PR pertama karena repo remote masih kosong.
-1. **T-01 Scaffold Laravel** — mulai proyek Laravel di akar repositori, ikuti alur issue -> branch -> PR. Tidak menghapus folder `docs/`.
+0. ~~Persiapan repo (sekali saja)~~ — selesai: branch `main` sudah dibuat, dokumentasi + `.gitignore` sudah di-commit dan di-push; `main` sudah default branch di GitHub.
+1. ~~T-01 Scaffold Laravel~~ — selesai di branch `feature/t-01-scaffold` (PR menunggu review/merge).
 2. T-02 Skema database (`users` dengan `username`, `transactions`).
 3. T-03 Model `Transaction` + `KeuanganService` + helper format.
 4. T-04 Setup akun pertama, T-05 login/logout, T-06 layout/navigasi.
@@ -79,8 +79,8 @@ Detail setiap task: `docs/TASKS.md`. Aturan kerja agent: `docs/AGENTS.md` (terma
 
 ## Hal yang Belum Diketahui / Perlu Dicek Saat Implementasi
 
-- Apakah database `biztrack` sudah ada di MySQL Laragon; harus dibuat saat T-01/T-02.
-- Perilaku `composer.phar` 2.0.9 saat `composer create-project` Laravel terbaru (mungkin perlu upgrade Composer atau memilih versi Laravel yang kompatibel).
+- Database MySQL `biztrack` sudah ada di Laragon dan sudah berisi tabel default Laravel (`users`, `cache`, `jobs`, `sessions`, `migrations`). User MySQL `root` memakai password `root` (disimpan di `.env`, tidak di-commit).
+- Composer bawaan Laragon (2.0.9) terlalu tua untuk Laravel 13; sementara dipakai Composer 2.11.4 dari `%TEMP%\composer2.phar`. Belum di-upgrade permanen di Laragon.
 - Alamat IP laptop di Wi-Fi rumah (akan dicari saat T-14).
 - Apakah port 8000 tersedia atau perlu port lain.
 
