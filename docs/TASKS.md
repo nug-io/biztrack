@@ -6,7 +6,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 
 ## Fase 0 — Fondasi
 
-- [ ] **T-01 Scaffold Laravel**
+- [x] **T-01 Scaffold Laravel**
   - Buat proyek Laravel baru di akar repositori ini (tanpa menghapus folder `docs/` dan isinya).
   - Konfigurasi `.env` (`APP_NAME=BizTrack`, `APP_TIMEZONE=Asia/Jakarta`, MySQL `biztrack`).
   - Pastikan `php artisan key:generate` dan aplikasi terbuka di browser.
@@ -92,7 +92,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 
 | Fase | Task | Status |
 |---|---|---|
-| 0 | T-01..T-03 | belum |
+| 0 | T-01 selesai; T-02..T-03 belum | T-01 [x] |
 | 1 | T-04..T-06 | belum |
 | 2 | T-07..T-09 | belum |
 | 3 | T-10..T-11 | belum |
