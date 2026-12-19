@@ -12,7 +12,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Pastikan `php artisan key:generate` dan aplikasi terbuka di browser.
   - **Kriteria:** halaman default Laravel tampil; `composer install` bersih; tidak ada package tambahan.
 
-- [ ] **T-02 Skema Database**
+- [x] **T-02 Skema Database**
   - Modifikasi migration `users`: kolom `username` unik (3–50), hapus `email`; `name` tetap ada.
   - Migration `transactions` sesuai `docs/DATABASE_DESIGN.md` (kolom, enum, index, FK).
   - Migration `sessions` dan `cache` (bawaan Laravel) aktif.
@@ -92,7 +92,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 
 | Fase | Task | Status |
 |---|---|---|
-| 0 | T-01 selesai; T-02..T-03 belum | T-01 [x] |
+| 0 | T-01, T-02 selesai; T-03 belum | T-01 [x], T-02 [x] |
 | 1 | T-04..T-06 | belum |
 | 2 | T-07..T-09 | belum |
 | 3 | T-10..T-11 | belum |
