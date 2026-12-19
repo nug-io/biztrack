@@ -126,7 +126,7 @@ Aturan implementasi:
 
 ## 5. Konfigurasi Laravel
 
-`.env` (contoh; nilai `DB_PASSWORD` dikosongkan di Laragon default, jangan di-commit):
+`.env` (contoh struktur; isi `DB_USERNAME`/`DB_PASSWORD` sesuai instalasi Laragon lokal dan JANGAN di-commit):
 
 ```dotenv
 APP_NAME=BizTrack
@@ -140,8 +140,8 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=biztrack
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME=<user-mysql-lokal>
+DB_PASSWORD=<password-mysql-lokal>
 
 SESSION_DRIVER=database
 CACHE_STORE=database
@@ -172,7 +172,7 @@ CACHE_STORE=database
 ### 6.3 Backup Manual (MySQL)
 
 ```powershell
-mysqldump -u root biztrack > D:\backup\biztrack-2026-12-20.sql
+mysqldump -u <user-mysql-lokal> -p biztrack > D:\backup\biztrack-2026-12-20.sql
 ```
 
 Atau lewat fitur Export/SQL Laragon. Simpan salinan di lokasi lain (flashdisk/cloud pribadi).
@@ -180,7 +180,7 @@ Atau lewat fitur Export/SQL Laragon. Simpan salinan di lokasi lain (flashdisk/cl
 ### 6.4 Restore Manual (MySQL)
 
 ```powershell
-mysql -u root biztrack < D:\backup\biztrack-2026-12-20.sql
+mysql -u <user-mysql-lokal> -p biztrack < D:\backup\biztrack-2026-12-20.sql
 ```
 
 Restore menimpa data saat ini; lakukan saat aplikasi tidak sedang dipakai.
