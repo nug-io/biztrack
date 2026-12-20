@@ -187,4 +187,22 @@ class KeuanganServiceTest extends TestCase
 
         $this->assertSame(4500, $this->service->cashBalanceAsOfToday());
     }
+    public function test_zero_cash_balance_is_not_flagged_negative(): void
+    {
+        $this->sale('2026-12-02', 1000, 2000);
+        $this->expense('2026-12-03', Transaction::TYPE_OTHER, 2000);
+
+        $summary = $this->service->monthlySummary(2026, 12);
+
+        $this->assertSame(0, $summary['cash_balance']);
+        $this->assertFalse($summary['cash_balance_negative']);
+    }
+
+    public function test_cash_balance_before_first_transaction_is_zero(): void
+    {
+        $this->sale('2026-12-02', 1000, 2000);
+
+        $this->assertSame(0, $this->service->cashBalanceOn('2026-12-01'));
+        $this->assertSame(2000, $this->service->cashBalanceOn('2026-12-02'));
+    }
 }
