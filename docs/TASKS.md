@@ -82,7 +82,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Setup, login/logout, rate limit, CRUD penjualan & pengeluaran, validasi (termasuk tanggal masa depan), jenis tidak berubah saat edit, peringatan saldo negatif, ekspor CSV.
   - **Kriteria:** `php artisan test` lulus seluruhnya.
 
-- [ ] **T-14 Uji Manual dan Panduan**
+- [x] **T-14 Uji Manual dan Panduan**
   - Uji dari browser laptop dan HP lewat Wi-Fi.
   - Perbarui `docs/TECHNICAL_SPECIFICATION.md` bila langkah menjalankan berbeda dari kenyataan.
   - Tulis catatan singkat cara backup/restore di `docs/SESSION.md` bila perlu.
@@ -96,4 +96,4 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 | 1 | T-04..T-06 selesai | T-04 [x], T-05 [x], T-06 [x] |
 | 2 | T-07..T-09 selesai | T-07 [x], T-08 [x], T-09 [x] |
 | 3 | T-10, T-11 selesai | T-10 [x], T-11 [x] |
-| 4 | T-12, T-13 selesai; T-14 belum | T-12 [x], T-13 [x] |
+| 4 | T-12..T-14 selesai | T-12 [x], T-13 [x], T-14 [x] |
