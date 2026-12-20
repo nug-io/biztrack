@@ -46,7 +46,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 
 ## Fase 2 — Transaksi
 
-- [ ] **T-07 Catat Penjualan**
+- [x] **T-07 Catat Penjualan**
   - Form tambah, `StoreSaleRequest`, simpan transaksi `sale`.
   - Peringatan saldo negatif setelah simpan.
   - **Kriteria:** FR-03 terpenuhi; harga jual < harga beli diperbolehkan.
@@ -94,6 +94,6 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 |---|---|---|
 | 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
 | 1 | T-04..T-06 selesai | T-04 [x], T-05 [x], T-06 [x] |
-| 2 | T-07..T-09 | belum |
+| 2 | T-07 selesai; T-08..T-09 belum | T-07 [x] |
 | 3 | T-10..T-11 | belum |
 | 4 | T-12..T-14 | belum |
