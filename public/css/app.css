@@ -273,3 +273,37 @@ input[type="checkbox"] {
         padding: var(--space-4) var(--space-3);
     }
 }
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 var(--space-3);
+}
+
+.field-hint {
+    margin: 4px 0 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg);
+}
+
+@media (min-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
