@@ -4,14 +4,22 @@ document.addEventListener('DOMContentLoaded', function () {
     var category = document.getElementById('category');
     var hint = document.getElementById('stock-hint');
 
-    if (!category || !hint) {
-        return;
+    if (category && hint) {
+        var toggleHint = function () {
+            hint.hidden = category.value !== 'stock_purchase';
+        };
+
+        category.addEventListener('change', toggleHint);
+        toggleHint();
     }
 
-    var toggleHint = function () {
-        hint.hidden = category.value !== 'stock_purchase';
-    };
+    var deleteForms = document.querySelectorAll('form[data-confirm]');
 
-    category.addEventListener('change', toggleHint);
-    toggleHint();
+    deleteForms.forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (!window.confirm(form.getAttribute('data-confirm'))) {
+                event.preventDefault();
+            }
+        });
+    });
 });
