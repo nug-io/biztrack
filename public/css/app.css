@@ -93,6 +93,17 @@ select:focus {
     font-size: 0.875rem;
 }
 
+input[type="checkbox"] {
+    width: auto;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
 .btn {
     display: inline-block;
     padding: 10px 16px;
