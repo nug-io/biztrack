@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\TransactionController;
@@ -29,4 +30,6 @@ Route::middleware(['auth', RedirectIfNoUser::class])->group(function () {
     Route::put('/transactions/{transaction}/sale', [TransactionController::class, 'updateSale'])->name('transactions.sale.update');
     Route::put('/transactions/{transaction}/expense', [TransactionController::class, 'updateExpense'])->name('transactions.expense.update');
     Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
+
+    Route::get('/export/csv', [ExportController::class, 'csv'])->name('export.csv');
 });
