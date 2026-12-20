@@ -7,7 +7,7 @@ Terakhir diperbarui: 20 Desember 2026.
 - **Tahap 1 (Interview): selesai.**
 - **Tahap 2 (Analisis): disetujui pengguna** pada 20 Desember 2026 (P2 profit, saldo kumulatif, semua transaksi, tanpa tanggal masa depan, backup manual, setup akun pertama, kolom CSV, Laravel + Blade + MySQL, Laragon, ringkasan saja).
 - **Tahap 3 (Dokumentasi): selesai** — 11 dokumen ada di folder `docs/`.
-- **Kode aplikasi sudah mulai dibuat:** T-01 (scaffold Laravel 13.48.0) dan T-02 (skema database) sudah di-merge ke `main`. T-03 (model `Transaction`, `KeuanganService`, helper format, unit test) selesai di branch `feature/t-03-keuangan-service` dan menunggu PR di-merge. Belum ada halaman/fitur BizTrack.
+- **Kode aplikasi sudah mulai dibuat:** T-01 (scaffold Laravel 13.48.0) dan T-02 (skema database) sudah di-merge ke `main`. T-03 (model `Transaction`, `KeuanganService`, helper format, unit test) sudah di-merge ke `main`. T-04 (setup akun pertama, middleware `RedirectIfNoUser`, layout auth) selesai di branch `feature/t-04-setup-akun` dan menunggu PR di-merge.
 - Semua file (`.md` dan lain-lain) sudah dikelompokkan; `issue.md` lama sudah dihapus oleh pengguna.
 - Repositori GitHub `nug-io/biztrack` masih **kosong** (belum ada commit, belum ada branch `main` di remote). Lokal di branch `master`, belum ada commit.
 - Repositori lokal sudah terhubung ke `origin` `https://github.com/nug-io/biztrack.git`; `gh` login sebagai `nug-io`.
@@ -58,8 +58,8 @@ Untuk setiap task:
 0. ~~Persiapan repo (sekali saja)~~ — selesai: branch `main` sudah dibuat, dokumentasi + `.gitignore` sudah di-commit dan di-push; `main` sudah default branch di GitHub.
 1. ~~T-01 Scaffold Laravel~~ — selesai di branch `feature/t-01-scaffold` (PR menunggu review/merge).
 2. ~~T-02 Skema database~~ — selesai di branch `feature/t-02-skema-database` (PR menunggu review/merge).
-3. T-03 Model `Transaction` + `KeuanganService` + helper format.
-4. T-04 Setup akun pertama, T-05 login/logout, T-06 layout/navigasi.
+3. ~~T-03 Model `Transaction` + `KeuanganService` + helper format~~ — selesai dan sudah di-merge (PR #9).
+4. T-04 Setup akun pertama selesai di branch `feature/t-04-setup-akun` (PR menunggu review/merge); berikutnya T-05 login/logout, T-06 layout/navigasi.
 5. T-07 s.d. T-11 (CRUD transaksi, ringkasan, ekspor CSV).
 6. T-12 s.d. T-14 (unit test, feature test, uji manual HP, serah terima).
 

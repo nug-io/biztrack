@@ -26,7 +26,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 
 ## Fase 1 — Akun dan Akses
 
-- [ ] **T-04 Setup Akun Pertama**
+- [x] **T-04 Setup Akun Pertama**
   - `SetupController`, `SetupRequest`, view `auth/setup.blade.php`.
   - Middleware pengarah: bila `users` kosong, halaman internal dialihkan ke `/setup`; bila ada, `/setup` dialihkan ke `/login`.
   - Login otomatis setelah setup.
@@ -93,7 +93,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 | Fase | Task | Status |
 |---|---|---|
 | 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
-| 1 | T-04..T-06 | belum |
+| 1 | T-04 selesai; T-05..T-06 belum | T-04 [x] |
 | 2 | T-07..T-09 | belum |
 | 3 | T-10..T-11 | belum |
 | 4 | T-12..T-14 | belum |
