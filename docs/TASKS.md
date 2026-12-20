@@ -39,7 +39,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Grup rute internal dengan middleware `auth`; login/setup dengan `guest`.
   - **Kriteria:** FR-02 terpenuhi; halaman internal tidak dapat diakses tanpa login.
 
-- [ ] **T-06 Layout dan Navigasi**
+- [x] **T-06 Layout dan Navigasi**
   - `layouts/app.blade.php`, `layouts/auth.blade.php`, `public/css/app.css`, `public/js/app.js`.
   - Header, menu Ringkasan/Riwayat/Keluar, flash message, tampilan responsif.
   - **Kriteria:** tampil rapi di 360 px dan desktop; tanpa CDN.
@@ -93,7 +93,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 | Fase | Task | Status |
 |---|---|---|
 | 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
-| 1 | T-04, T-05 selesai; T-06 belum | T-04 [x], T-05 [x] |
+| 1 | T-04..T-06 selesai | T-04 [x], T-05 [x], T-06 [x] |
 | 2 | T-07..T-09 | belum |
 | 3 | T-10..T-11 | belum |
 | 4 | T-12..T-14 | belum |
