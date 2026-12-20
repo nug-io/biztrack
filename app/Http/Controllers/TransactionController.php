@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreExpenseRequest;
 use App\Http\Requests\StoreSaleRequest;
 use App\Models\Transaction;
 use App\Services\KeuanganService;
@@ -39,6 +40,38 @@ class TransactionController extends Controller
             'cost_price' => (int) $data['cost_price'],
             'selling_price' => (int) $data['selling_price'],
             'amount' => null,
+        ]);
+
+        return $this->redirectToMonth($transaction);
+    }
+
+    public function createExpense(): View
+    {
+        return view('transactions.expense-form', [
+            'expense' => new Transaction([
+                'date' => now('Asia/Jakarta')->toDateString(),
+            ]),
+            'categories' => [
+                Transaction::TYPE_STOCK_PURCHASE => Transaction::CATEGORY_LABELS[Transaction::TYPE_STOCK_PURCHASE],
+                Transaction::TYPE_OPERATIONAL => Transaction::CATEGORY_LABELS[Transaction::TYPE_OPERATIONAL],
+                Transaction::TYPE_OTHER => Transaction::CATEGORY_LABELS[Transaction::TYPE_OTHER],
+            ],
+        ]);
+    }
+
+    public function storeExpense(StoreExpenseRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+
+        $transaction = Transaction::create([
+            'user_id' => $request->user()->id,
+            'date' => $data['date'],
+            'type' => $data['category'],
+            'category' => $data['category'],
+            'item_name' => $data['item_name'],
+            'cost_price' => null,
+            'selling_price' => null,
+            'amount' => (int) $data['amount'],
         ]);
 
         return $this->redirectToMonth($transaction);

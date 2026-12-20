@@ -21,4 +21,6 @@ Route::middleware(['auth', RedirectIfNoUser::class])->group(function () {
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::get('/transactions/sale/create', [TransactionController::class, 'createSale'])->name('transactions.sale.create');
     Route::post('/transactions/sale', [TransactionController::class, 'storeSale'])->name('transactions.sale.store');
+    Route::get('/transactions/expense/create', [TransactionController::class, 'createExpense'])->name('transactions.expense.create');
+    Route::post('/transactions/expense', [TransactionController::class, 'storeExpense'])->name('transactions.expense.store');
 });
