@@ -7,7 +7,7 @@ Terakhir diperbarui: 20 Desember 2026.
 - **Tahap 1 (Interview): selesai.**
 - **Tahap 2 (Analisis): disetujui pengguna** pada 20 Desember 2026 (P2 profit, saldo kumulatif, semua transaksi, tanpa tanggal masa depan, backup manual, setup akun pertama, kolom CSV, Laravel + Blade + MySQL, Laragon, ringkasan saja).
 - **Tahap 3 (Dokumentasi): selesai** — 11 dokumen ada di folder `docs/`.
-- **Aplikasi selesai (Fase 0-4):** T-01 s.d. T-13 sudah di-merge ke `main` (termasuk PR #27 T-12 dan PR #29 T-13). T-14 (uji manual + panduan) selesai di branch `feature/t-14-uji-manual-panduan` dan menunggu PR di-close/merge.
+- **Aplikasi selesai (Fase 0-4):** T-01 s.d. T-14 sudah di-merge ke `main` (termasuk PR #27 T-12, PR #29 T-13, dan PR #31 T-14). Tidak ada issue/PR terbuka.
 - Semua file (`.md` dan lain-lain) sudah dikelompokkan; `issue.md` lama sudah dihapus oleh pengguna.
 - Repositori GitHub `nug-io/biztrack` aktif; `main` default branch; semua task Fase 0-3 dan T-12/T-13 sudah di-merge via PR.
 - Repositori lokal sudah terhubung ke `origin` `https://github.com/nug-io/biztrack.git`; `gh` login sebagai `nug-io`.
@@ -60,8 +60,8 @@ Untuk setiap task:
 2. ~~T-02 Skema database~~ — selesai di branch `feature/t-02-skema-database` (PR menunggu review/merge).
 3. ~~T-03 Model `Transaction` + `KeuanganService` + helper format~~ — selesai dan sudah di-merge (PR #9).
 4. Fase 1 (T-04..T-06) selesai: PR #11, #13, #15 sudah di-merge.
-5. Fase 2 dan 3 selesai (T-07 s.d. T-11 sudah di-merge). Fase 4: T-12 (PR #27) dan T-13 (PR #29) sudah di-merge; T-14 selesai di branch `feature/t-14-uji-manual-panduan` (PR menunggu review/merge).
-6. ~~T-12 s.d. T-14~~ — selesai (T-14 menunggu PR di-merge).
+5. Fase 2 dan 3 selesai (T-07 s.d. T-11 sudah di-merge). Fase 4 selesai: T-12 (PR #27), T-13 (PR #29), T-14 (PR #31) sudah di-merge.
+6. ~~T-12 s.d. T-14~~ — selesai dan sudah di-merge. Seluruh task `docs/TASKS.md` tuntas.
 
 Detail setiap task: `docs/TASKS.md`. Aturan kerja agent: `docs/AGENTS.md` (termasuk bagian 3 tentang alur Git/GitHub).
 
