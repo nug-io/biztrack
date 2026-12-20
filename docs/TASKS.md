@@ -68,7 +68,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Halaman `/` dengan 5 angka, pemilih bulan, catatan rumus, kartu saldo negatif merah.
   - **Kriteria:** FR-08, FR-09 terpenuhi; angka konsisten dengan riwayat.
 
-- [ ] **T-11 Ekspor CSV**
+- [x] **T-11 Ekspor CSV**
   - `ExportController` streaming CSV UTF-8 BOM, nama file, kolom dan urutan sesuai `docs/API_CONTRACT.md`.
   - **Kriteria:** FR-10 terpenuhi; file terbuka benar di Excel.
 
@@ -95,5 +95,5 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 | 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
 | 1 | T-04..T-06 selesai | T-04 [x], T-05 [x], T-06 [x] |
 | 2 | T-07..T-09 selesai | T-07 [x], T-08 [x], T-09 [x] |
-| 3 | T-10 selesai; T-11 belum | T-10 [x] |
+| 3 | T-10, T-11 selesai | T-10 [x], T-11 [x] |
 | 4 | T-12..T-14 | belum |
