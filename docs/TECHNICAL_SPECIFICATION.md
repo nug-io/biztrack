@@ -159,31 +159,60 @@ CACHE_STORE=database
 3. `php artisan key:generate`.
 4. Isi `.env` sesuai bagian 5.
 5. `php artisan migrate`.
-6. `php artisan serve --host=0.0.0.0 --port=8000`.
+6. Jalankan aplikasi (lihat 6.2).
 
-### 6.2 Akses dari HP (Wi-Fi Rumah)
+### 6.2 Menjalankan di Windows / Laragon
+
+Jalankan dari akar repositori (`D:\Dev\repo\dev\biztrack`):
+
+```powershell
+$php = 'D:\dev\laragon\bin\php\php-8.4.2-nts-Win32-vs17-x64\php.exe'
+& $php artisan serve --host=0.0.0.0 --port=8000
+```
+
+- Buka `http://localhost:8000` (atau `http://127.0.0.1:8000`) di browser laptop.
+- Bila port 8000 sudah dipakai, ganti `--port` (mis. `8001`) dan sesuaikan `APP_URL`.
+- Bila PowerShell memblokir `php`, panggil langsung path `$php` di atas atau gunakan `php` jika sudah ada di `PATH`.
+- Database kerja: MySQL `biztrack`; isi `.env` lokal tidak di-commit.
+- Setelah aplikasi berjalan, buka `/setup` untuk membuat akun pertama (hanya sekali).
+
+### 6.3 Akses dari HP (Wi-Fi Rumah)
 
 1. Pastikan laptop dan HP terhubung ke Wi-Fi yang sama.
-2. Cari IP laptop: `ipconfig` (IPv4, mis. `192.168.1.10`).
+2. Cari IP laptop: `ipconfig` (IPv4). Pada 20 Desember 2026 IP laptop `192.168.1.8` (bisa berubah bila tidak memakai DHCP reservation).
 3. Windows Security Firewall → izinkan `php.exe` (Private network) atau buka port TCP 8000 untuk jaringan Private saja.
-4. Buka di browser HP: `http://192.168.1.10:8000`.
+4. Buka di browser HP: `http://<IP-laptop>:8000` (mis. `http://192.168.1.8:8000`).
 5. Disarankan memakai DHCP reservation / IP statis di router agar alamat tidak berubah.
 
-### 6.3 Backup Manual (MySQL)
+### 6.4 Testing
+
+- `phpunit.xml` memakai SQLite in-memory (`DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`) dan tidak menyentuh MySQL `biztrack`.
+- Di Laragon PHP 8.4.2, ekstensi `pdo_sqlite` dan `sqlite3` masih nonaktif di `php.ini` (`;extension=pdo_sqlite`, `;extension=sqlite3`). Untuk sementara jalankan test dengan menyertakan ekstensi:
 
 ```powershell
-mysqldump -u <user-mysql-lokal> -p biztrack > D:\backup\biztrack-2026-12-20.sql
+& $php -d extension=pdo_sqlite -d extension=sqlite3 vendor\bin\phpunit
 ```
 
-Atau lewat fitur Export/SQL Laragon. Simpan salinan di lokasi lain (flashdisk/cloud pribadi).
+- Alternatif permanen: aktifkan `extension=pdo_sqlite` dan `extension=sqlite3` di `D:\dev\laragon\bin\php\php-8.4.2-nts-Win32-vs17-x64\php.ini`, lalu restart terminal.
+- `php artisan test` belum bisa dipakai tanpa ekstensi SQLite aktif karena konfigurasi test memakai SQLite in-memory.
 
-### 6.4 Restore Manual (MySQL)
+### 6.5 Backup Manual (MySQL)
 
 ```powershell
-mysql -u <user-mysql-lokal> -p biztrack < D:\backup\biztrack-2026-12-20.sql
+& 'D:\dev\laragon\bin\mysql\mysql-8.0.42-winx64\bin\mysqldump.exe' -u root biztrack > D:\backup\biztrack-2026-12-20.sql
 ```
 
-Restore menimpa data saat ini; lakukan saat aplikasi tidak sedang dipakai.
+- Bila user MySQL punya password, tambahkan `-p` (akan diminta memasukkan password).
+- Atau lewat fitur Export/SQL Laragon. Simpan salinan di lokasi lain (flashdisk/cloud pribadi).
+- Disarankan backup bulanan dan setelah input besar.
+
+### 6.6 Restore Manual (MySQL)
+
+```powershell
+& 'D:\dev\laragon\bin\mysql\mysql-8.0.42-winx64\bin\mysql.exe' -u root biztrack < D:\backup\biztrack-2026-12-20.sql
+```
+
+Restore menimpa data saat ini; lakukan saat aplikasi tidak sedang dipakai dan setelah backup data terbaru.
 
 ## 7. Keamanan
 

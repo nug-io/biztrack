@@ -7,9 +7,9 @@ Terakhir diperbarui: 20 Desember 2026.
 - **Tahap 1 (Interview): selesai.**
 - **Tahap 2 (Analisis): disetujui pengguna** pada 20 Desember 2026 (P2 profit, saldo kumulatif, semua transaksi, tanpa tanggal masa depan, backup manual, setup akun pertama, kolom CSV, Laravel + Blade + MySQL, Laragon, ringkasan saja).
 - **Tahap 3 (Dokumentasi): selesai** — 11 dokumen ada di folder `docs/`.
-- **Kode aplikasi sudah mulai dibuat:** T-01 (scaffold Laravel 13.48.0) dan T-02 (skema database) sudah di-merge ke `main`. T-03 (model `Transaction`, `KeuanganService`, helper format, unit test) sudah di-merge ke `main`. T-04 (setup akun pertama, middleware `RedirectIfNoUser`, layout auth) sudah di-merge ke `main`. T-05 (login/logout, rate limit 5 percobaan/menit, view login) sudah di-merge ke `main`. T-06 (layout internal, navigasi, flash message, CSS responsif) sudah di-merge ke `main`. T-07 (form dan penyimpanan transaksi penjualan, peringatan saldo negatif) sudah di-merge ke `main`. T-08 (form dan penyimpanan transaksi pengeluaran 3 kategori, peringatan saldo negatif) sudah di-merge ke `main`. T-09 (riwayat per bulan, edit dengan jenis tetap, hapus dengan konfirmasi) sudah di-merge ke `main`. T-10 (ringkasan bulanan 5 angka, pemilih bulan, kartu saldo negatif merah) sudah di-merge ke `main`. T-11 (ekspor CSV streaming UTF-8 BOM per bulan) sudah di-merge ke `main`. T-12 (unit test KeuanganService) sudah di-merge ke `main`. T-13 (feature test: otorisasi rute, alur end-to-end) selesai di branch `feature/t-13-feature-test` dan menunggu PR di-merge.
+- **Aplikasi selesai (Fase 0-4):** T-01 s.d. T-13 sudah di-merge ke `main` (termasuk PR #27 T-12 dan PR #29 T-13). T-14 (uji manual + panduan) selesai di branch `feature/t-14-uji-manual-panduan` dan menunggu PR di-close/merge.
 - Semua file (`.md` dan lain-lain) sudah dikelompokkan; `issue.md` lama sudah dihapus oleh pengguna.
-- Repositori GitHub `nug-io/biztrack` masih **kosong** (belum ada commit, belum ada branch `main` di remote). Lokal di branch `master`, belum ada commit.
+- Repositori GitHub `nug-io/biztrack` aktif; `main` default branch; semua task Fase 0-3 dan T-12/T-13 sudah di-merge via PR.
 - Repositori lokal sudah terhubung ke `origin` `https://github.com/nug-io/biztrack.git`; `gh` login sebagai `nug-io`.
 
 ## File di Repositori
@@ -37,7 +37,7 @@ Semua dokumen merujuk path `docs/...` untuk file dokumentasi.
 - PHP: `D:\dev\laragon\bin\php\php-8.4.2-nts-Win32-vs17-x64\php.exe` (dan 8.2.28).
 - Composer: `D:\dev\laragon\bin\composer\composer.phar` (Composer 2.0.9; bila ada peringatan deprecated saat dijalankan dengan PHP 8.4, tidak menghentikan eksekusi).
 - MySQL: `D:\dev\laragon\bin\mysql\mysql-8.0.42-winx64\bin\mysql.exe` (versi 8.0.42).
-- Database target: MySQL `biztrack` (belum dibuat).
+- Database target: MySQL `biztrack` sudah dibuat dan ter-migrate (database kerja masih kosong: `users=0`, `transactions=0`).
 - GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe`, login sebagai `nug-io`.
 - Akses aplikasi: laptop sebagai server, HP lewat Wi-Fi rumah.
 
@@ -60,8 +60,8 @@ Untuk setiap task:
 2. ~~T-02 Skema database~~ — selesai di branch `feature/t-02-skema-database` (PR menunggu review/merge).
 3. ~~T-03 Model `Transaction` + `KeuanganService` + helper format~~ — selesai dan sudah di-merge (PR #9).
 4. Fase 1 (T-04..T-06) selesai: PR #11, #13, #15 sudah di-merge.
-5. Fase 2 dan 3 selesai (T-07 s.d. T-11 sudah di-merge). Fase 4: T-12 sudah di-merge (PR #27); T-13 selesai di branch `feature/t-13-feature-test` (PR menunggu review/merge); berikutnya T-14 Uji Manual dan Panduan.
-6. T-12 s.d. T-14 (unit test, feature test, uji manual HP, serah terima).
+5. Fase 2 dan 3 selesai (T-07 s.d. T-11 sudah di-merge). Fase 4: T-12 (PR #27) dan T-13 (PR #29) sudah di-merge; T-14 selesai di branch `feature/t-14-uji-manual-panduan` (PR menunggu review/merge).
+6. ~~T-12 s.d. T-14~~ — selesai (T-14 menunggu PR di-merge).
 
 Detail setiap task: `docs/TASKS.md`. Aturan kerja agent: `docs/AGENTS.md` (termasuk bagian 3 tentang alur Git/GitHub).
 
@@ -77,12 +77,21 @@ Detail setiap task: `docs/TASKS.md`. Aturan kerja agent: `docs/AGENTS.md` (terma
 - CSV per bulan; backup/restore manual MySQL.
 - Dokumentasi dikelompokkan di `docs/`.
 
-## Hal yang Belum Diketahui / Perlu Dicek Saat Implementasi
+## Hasil T-14 (Uji Manual dan Panduan)
 
-- Database MySQL `biztrack` sudah ada di Laragon dan sudah berisi tabel default Laravel (`users`, `cache`, `jobs`, `sessions`, `migrations`). Kredensial database hanya disimpan di `.env` lokal dan tidak boleh ditulis di dokumentasi.
+- IP laptop di Wi-Fi rumah (20 Desember 2026): `192.168.1.8` (interface Ethernet). Dari laptop, `http://192.168.1.8:8000/up` merespons 200 dan `http://192.168.1.8:8000/login` 302 saat server dijalankan `--host=0.0.0.0 --port=8000`. Uji dari browser HP fisik lewat Wi-Fi rumah belum dilakukan agent (perlu dicek pengguna; pastikan firewall mengizinkan `php.exe` di Private network).
+- Port 8000 tersedia saat pengujian.
+- Uji end-to-end di MySQL memakai database terpisah sementara `biztrack_test` (sudah dihapus kembali setelah pengujian; database kerja `biztrack` tidak disentuh, tetap `users=0`, `transactions=0`): setup akun -> ringkasan kosong -> catat penjualan -> catat pengeluaran operasional -> beli stok (warning saldo negatif) -> ringkasan 5 angka -> CSV (BOM `EF BB BF`, header dan baris sesuai, terverifikasi byte-level) -> edit penjualan (jenis tetap `sale`, nilai berubah) -> hapus beli stok -> ringkasan akhir berubah konsisten -> logout -> login ulang. Semua langkah sesuai.
+- Semua test otomatis lulus: 105 test, 587 assertion (SQLite in-memory).
+- Catatan lingkungan: PHP 8.4.2 Laragon belum mengaktifkan `pdo_sqlite`/`sqlite3` di `php.ini`; test sementara dijalankan dengan `-d extension=pdo_sqlite -d extension=sqlite3` (lihat `docs/TECHNICAL_SPECIFICATION.md` 6.4). `php artisan test` baru bisa dipakai setelah ekstensi diaktifkan permanen.
 - Composer bawaan Laragon (2.0.9) terlalu tua untuk Laravel 13; sementara dipakai Composer 2.11.4 dari `%TEMP%\composer2.phar`. Belum di-upgrade permanen di Laragon.
-- Alamat IP laptop di Wi-Fi rumah (akan dicari saat T-14).
-- Apakah port 8000 tersedia atau perlu port lain.
+- Database MySQL `biztrack` sudah ada di Laragon dan sudah ter-migrate. Kredensial database hanya disimpan di `.env` lokal dan tidak boleh ditulis di dokumentasi.
+
+## Backup dan Restore Manual (Ringkas)
+
+- Backup: `& 'D:\dev\laragon\bin\mysql\mysql-8.0.42-winx64\bin\mysqldump.exe' -u root biztrack > D:\backup\biztrack-YYYY-MM-DD.sql` (tambahkan `-p` bila user MySQL berpassword).
+- Restore: `& 'D:\dev\laragon\bin\mysql\mysql-8.0.42-winx64\bin\mysql.exe' -u root biztrack < D:\backup\biztrack-YYYY-MM-DD.sql` saat aplikasi tidak dipakai.
+- Detail lengkap di `docs/TECHNICAL_SPECIFICATION.md` bagian 6.5-6.6.
 
 ## Catatan untuk Agent Berikutnya
 
