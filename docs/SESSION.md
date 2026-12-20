@@ -37,7 +37,7 @@ Semua dokumen merujuk path `docs/...` untuk file dokumentasi.
 - PHP: `D:\dev\laragon\bin\php\php-8.4.2-nts-Win32-vs17-x64\php.exe` (dan 8.2.28).
 - Composer: `D:\dev\laragon\bin\composer\composer.phar` (Composer 2.0.9; bila ada peringatan deprecated saat dijalankan dengan PHP 8.4, tidak menghentikan eksekusi).
 - MySQL: `D:\dev\laragon\bin\mysql\mysql-8.0.42-winx64\bin\mysql.exe` (versi 8.0.42).
-- Database target: MySQL `biztrack` sudah dibuat dan ter-migrate (database kerja masih kosong: `users=0`, `transactions=0`).
+- Database target: MySQL `biztrack` sudah dibuat dan ter-migrate. Per 20 Desember 2026 kondisi database kerja: `users=1` (akun pertama sudah dibuat pengguna lewat `/setup`), `transactions=0`.
 - GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe`, login sebagai `nug-io`.
 - Akses aplikasi: laptop sebagai server, HP lewat Wi-Fi rumah.
 
@@ -81,7 +81,7 @@ Detail setiap task: `docs/TASKS.md`. Aturan kerja agent: `docs/AGENTS.md` (terma
 
 - IP laptop di Wi-Fi rumah (20 Desember 2026): `192.168.1.8` (interface Ethernet). Dari laptop, `http://192.168.1.8:8000/up` merespons 200 dan `http://192.168.1.8:8000/login` 302 saat server dijalankan `--host=0.0.0.0 --port=8000`. Uji dari browser HP fisik lewat Wi-Fi rumah belum dilakukan agent (perlu dicek pengguna; pastikan firewall mengizinkan `php.exe` di Private network).
 - Port 8000 tersedia saat pengujian.
-- Uji end-to-end di MySQL memakai database terpisah sementara `biztrack_test` (sudah dihapus kembali setelah pengujian; database kerja `biztrack` tidak disentuh, tetap `users=0`, `transactions=0`): setup akun -> ringkasan kosong -> catat penjualan -> catat pengeluaran operasional -> beli stok (warning saldo negatif) -> ringkasan 5 angka -> CSV (BOM `EF BB BF`, header dan baris sesuai, terverifikasi byte-level) -> edit penjualan (jenis tetap `sale`, nilai berubah) -> hapus beli stok -> ringkasan akhir berubah konsisten -> logout -> login ulang. Semua langkah sesuai.
+- Uji end-to-end di MySQL memakai database terpisah sementara `biztrack_test` (sudah dihapus kembali setelah pengujian; database kerja `biztrack` tidak disentuh saat pengujian; setelah pengujian pengguna membuat akun pertama lewat `/setup` sehingga `users=1`, `transactions=0`): setup akun -> ringkasan kosong -> catat penjualan -> catat pengeluaran operasional -> beli stok (warning saldo negatif) -> ringkasan 5 angka -> CSV (BOM `EF BB BF`, header dan baris sesuai, terverifikasi byte-level) -> edit penjualan (jenis tetap `sale`, nilai berubah) -> hapus beli stok -> ringkasan akhir berubah konsisten -> logout -> login ulang. Semua langkah sesuai.
 - Semua test otomatis lulus: 105 test, 587 assertion (SQLite in-memory).
 - Catatan lingkungan: PHP 8.4.2 Laragon belum mengaktifkan `pdo_sqlite`/`sqlite3` di `php.ini`; test sementara dijalankan dengan `-d extension=pdo_sqlite -d extension=sqlite3` (lihat `docs/TECHNICAL_SPECIFICATION.md` 6.4). `php artisan test` baru bisa dipakai setelah ekstensi diaktifkan permanen.
 - Composer bawaan Laragon (2.0.9) terlalu tua untuk Laravel 13; sementara dipakai Composer 2.11.4 dari `%TEMP%\composer2.phar`. Belum di-upgrade permanen di Laragon.
