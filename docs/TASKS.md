@@ -18,7 +18,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Migration `sessions` dan `cache` (bawaan Laravel) aktif.
   - **Kriteria:** `php artisan migrate` sukses di database `biztrack`; struktur sesuai dokumen.
 
-- [ ] **T-03 Model dan Service Keuangan**
+- [x] **T-03 Model dan Service Keuangan**
   - `Transaction` model: fillable, cast, scope `inMonth`, `ofType`, label kategori.
   - `App\Services\KeuanganService` dengan `monthlySummary`, `cashBalanceOn`, `cashBalanceAsOfToday`, `saleProfit`.
   - Helper `format_rupiah` dan `format_tanggal`.
@@ -92,7 +92,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 
 | Fase | Task | Status |
 |---|---|---|
-| 0 | T-01, T-02 selesai; T-03 belum | T-01 [x], T-02 [x] |
+| 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
 | 1 | T-04..T-06 | belum |
 | 2 | T-07..T-09 | belum |
 | 3 | T-10..T-11 | belum |
