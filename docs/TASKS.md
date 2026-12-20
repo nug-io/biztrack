@@ -32,7 +32,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Login otomatis setelah setup.
   - **Kriteria:** akun pertama bisa dibuat sekali; percobaan kedua ditolak; password ter-hash.
 
-- [ ] **T-05 Login dan Logout**
+- [x] **T-05 Login dan Logout**
   - `LoginController`, `LoginRequest`, view `auth/login.blade.php`.
   - Session regenerate saat login, invalidate saat logout.
   - Rate limit `throttle:5,1`; pesan gagal Bahasa Indonesia.
@@ -93,7 +93,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 | Fase | Task | Status |
 |---|---|---|
 | 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
-| 1 | T-04 selesai; T-05..T-06 belum | T-04 [x] |
+| 1 | T-04, T-05 selesai; T-06 belum | T-04 [x], T-05 [x] |
 | 2 | T-07..T-09 | belum |
 | 3 | T-10..T-11 | belum |
 | 4 | T-12..T-14 | belum |
