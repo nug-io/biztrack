@@ -56,7 +56,7 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
   - Peringatan saldo negatif setelah simpan.
   - **Kriteria:** FR-04 terpenuhi.
 
-- [ ] **T-09 Riwayat, Edit, Hapus**
+- [x] **T-09 Riwayat, Edit, Hapus**
   - Daftar per bulan, pemilih bulan, tampilan nilai sesuai jenis.
   - Edit dengan jenis tetap (tidak dapat diubah), `UpdateSaleRequest`, `UpdateExpenseRequest`.
   - Hapus dengan konfirmasi; peringatan saldo negatif setelah hapus.
@@ -94,6 +94,6 @@ Semua task mengikuti `docs/AGENTS.md`, termasuk alur Git/GitHub di bagian 3 (bua
 |---|---|---|
 | 0 | T-01..T-03 selesai | T-01 [x], T-02 [x], T-03 [x] |
 | 1 | T-04..T-06 selesai | T-04 [x], T-05 [x], T-06 [x] |
-| 2 | T-07, T-08 selesai; T-09 belum | T-07 [x], T-08 [x] |
+| 2 | T-07..T-09 selesai | T-07 [x], T-08 [x], T-09 [x] |
 | 3 | T-10..T-11 | belum |
 | 4 | T-12..T-14 | belum |
